@@ -1,0 +1,69 @@
+<mujoco model="go1 multi-terrain scene">
+  <include file="go1_position.xml"/>
+
+  <statistic center="15 0 0.1" extent="40"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    
+    <!-- TEXTURES FOR FLAT TERRAIN -->
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    
+    <!-- TERRAIN ASSETS - KEEP ORIGINAL SIZE -->
+    <hfield file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/terrain/hills.png" name="hills" size="5 5 0.1 0.1"/>
+    <hfield file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/terrain/noise.png" name="noise" size="5 5 0.07 0.1"/>
+    <hfield file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/terrain/rock.png" name="rock" size="5 5 0.07 0.1"/>
+    <hfield file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/terrain/slope.png" name="slope" size="5 5 0.15 0.1"/>
+    <hfield file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/terrain/wavefield.png" name="wave" size="5 5 0.1 0.1"/>
+    
+    <!-- TEXTURES FOR VARIED TERRAINS -->
+    <texture name="texgress" type="2d" file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/photos/gress.png"/>
+    <texture name="texnoise" type="2d" file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/photos/greynoise.png"/>
+    <texture name="texrock" type="2d" file="C:/Users/hirob/Downloads/quadruped-rl-locomotion-main (1)/quadruped-rl-locomotion-main/photos/rock.png"/>
+    
+    <!-- MATERIALS -->
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="matgress" texture="texgress"/>
+    <material name="matnoise" texture="texnoise"/>
+    <material name="matrock" texture="texrock"/>
+    <material name="matslope" rgba="0.4 0.3 0.2 1"/>
+    <material name="matwave" rgba="0.3 0.4 0.5 1"/>
+  </asset>
+
+ <worldbody>
+  <light pos="0 0 4" dir="0 0 -1" directional="true"/>
+  
+  <!-- =========================================== -->
+  <!-- FLAT TERRAIN (30 meters) + 5 VARIED TERRAINS -->
+  <!-- Robot starts at (0,0,0) on flat terrain     -->
+  <!-- Total length: 80 meters                     -->
+  <!-- =========================================== -->
+  
+  <!-- FLAT TERRAIN: 30 meters long (15*2 = 30) -->
+  <geom name="flat_terrain" type="plane" pos="15 0 0" size="15 5 0.05" material="groundplane"/>
+  
+  <!-- VARIED TERRAINS: Each 10 meters long -->
+  <!-- TERRAIN 1: HILLS (starting at x=30) -->
+  <geom name="hills" type="hfield" hfield="hills" pos="35 0 0" size="5 5 0.125" material="matgress" condim="3"/>
+  
+  <!-- TERRAIN 2: NOISE -->
+  <geom name="noise" type="hfield" hfield="noise" pos="45 0 0" size="5 5 0.125" material="matnoise" condim="3"/>
+  
+  <!-- TERRAIN 3: ROCK -->
+  <geom name="rock" type="hfield" hfield="rock" pos="55 0 0" size="5 5 0.125" material="matrock" condim="3"/>
+  
+  <!-- TERRAIN 4: SLOPE -->
+  <geom name="slope" type="hfield" hfield="slope" pos="65 0 0" size="5 5 0.125" material="matslope" condim="3"/>
+  
+  <!-- TERRAIN 5: WAVEFIELD -->
+  <geom name="wave" type="hfield" hfield="wave" pos="75 0 0" size="5 5 0.125" material="matwave" condim="3"/>
+  
+</worldbody>
+</mujoco>
